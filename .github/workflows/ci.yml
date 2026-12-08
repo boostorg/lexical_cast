@@ -49,6 +49,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Setup build environment
+        uses: lukka/get-cmake@latest
+        with:
+          cmakeVersion: "^4.5.1"
+          ninjaVersion: "~1.13.0"
+
       - name: Install packages
         if: matrix.install
         run: sudo apt install ${{matrix.install}}
@@ -177,6 +183,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Setup build environment
+        uses: lukka/get-cmake@latest
+        with:
+          cmakeVersion: "^4.5.1"
+          ninjaVersion: "~1.13.0"
+
       - name: Setup Boost
         shell: cmd
         run: |
@@ -202,7 +214,6 @@ jobs:
         if: ${{matrix.toolset == 'msvc-14.3'}}
         shell: cmd
         run: |
-          choco install --no-progress ninja
           call "C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Auxiliary/Build/vcvarsall.bat" x64
           cd ../boost-root/
           mkdir __build
@@ -216,7 +227,6 @@ jobs:
         #if: ${{matrix.toolset == 'msvc-14.3'}}
         shell: cmd
         run: |
-          choco install --no-progress ninja
           call "C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Auxiliary/Build/vcvarsall.bat" x64
           cd ../boost-root/libs/lexical_cast
           rm -rf build_module
@@ -228,7 +238,6 @@ jobs:
         if: ${{matrix.toolset == 'msvc-14.3'}}
         shell: cmd
         run: |
-          choco install --no-progress ninja
           call "C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Auxiliary/Build/vcvarsall.bat" x64
           cd ../boost-root/libs/lexical_cast
           rm -rf build_module

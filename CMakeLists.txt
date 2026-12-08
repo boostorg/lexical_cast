@@ -3,7 +3,7 @@
 # Distributed under the Boost Software License, Version 1.0.
 # https://www.boost.org/LICENSE_1_0.txt
 
-cmake_minimum_required(VERSION 3.8...4.4)
+cmake_minimum_required(VERSION 3.8...4.5)
 
 project(boost_lexical_cast VERSION "${BOOST_SUPERPROJECT_VERSION}" LANGUAGES CXX)
 
@@ -20,12 +20,16 @@ if(BOOST_USE_MODULES)
     if(NOT CMAKE_CXX_STANDARD)
         set(CMAKE_CXX_STANDARD 20)
     endif()
-    if (CMAKE_CXX_MODULE_STD AND CMAKE_CXX_STANDARD IN_LIST CMAKE_CXX_COMPILER_IMPORT_STD)
+    if(CMAKE_CXX_STDLIB_MODULES_JSON AND CMAKE_VERSION VERSION_GREATER_EQUAL "4.5.0")
+        target_compile_definitions(boost_lexical_cast PUBLIC BOOST_LEXICAL_CAST_USE_STD_MODULE)
+        target_compile_features(boost_lexical_cast PUBLIC cxx_std_23)
+        message(STATUS "${PROJECT_NAME}: Using `import std;`")
+    elseif(CMAKE_CXX_MODULE_STD AND CMAKE_CXX_STANDARD IN_LIST CMAKE_CXX_COMPILER_IMPORT_STD)
         target_compile_definitions(boost_lexical_cast PUBLIC BOOST_LEXICAL_CAST_USE_STD_MODULE)
         target_compile_features(boost_lexical_cast PUBLIC cxx_std_23)
         message(STATUS "Using `import std;`")
     else()
-        message(STATUS "`import std;` is not available")
+        message(WARNING "`import std;` is not available")
     endif()
     set(__scope PUBLIC)
 else()

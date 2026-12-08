@@ -4,7 +4,7 @@
 # See accompanying file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt
 
 if(NOT TARGET tests)
-  add_custom_target(tests)
+    add_custom_target(tests)
 endif()
 
 function(boost_lexical_cast_add_test_impl test_name test_file libs)
@@ -78,7 +78,7 @@ boost_lexical_cast_add_test(filesystem_test Boost::filesystem)
 boost_lexical_cast_add_test(try_lexical_convert "")
 
 file(GLOB EXAMPLE_FILES "../example/*.cpp")
-foreach (testsourcefile ${EXAMPLE_FILES})
+foreach(testsourcefile ${EXAMPLE_FILES})
     get_filename_component(testname ${testsourcefile} NAME_WE)
     boost_lexical_cast_add_test_impl(lexical_cast_example_${testname} ${testsourcefile} "Boost::variant;Boost::date_time")
 endforeach()
