@@ -12,6 +12,7 @@
 
 #ifdef BOOST_USE_MODULES
 #include <compare>
+#include <string>
 #endif
 #include <boost/variant.hpp>
 

@@ -3,7 +3,7 @@
 # Distributed under the Boost Software License, Version 1.0.
 # See accompanying file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt
 
-cmake_minimum_required(VERSION 3.5...4.4)
+cmake_minimum_required(VERSION 3.5...4.5)
 
 project(lexical_cast_subdir_test LANGUAGES CXX)
 
@@ -71,8 +71,8 @@ add_subdirectory(../../ boostorg/lexical_cast)
 
 enable_testing()
 
-if (BOOST_USE_MODULES)
-    add_executable(boost_lexical_cast_module_usage ../modules/usage_sample.cpp)
+if(BOOST_USE_MODULES)
+    add_executable(boost_lexical_cast_module_usage ../../modules/usage_sample.cpp)
     target_link_libraries(boost_lexical_cast_module_usage PRIVATE Boost::lexical_cast)
     add_test(NAME boost_lexical_cast_module_usage COMMAND boost_lexical_cast_module_usage)
 endif()

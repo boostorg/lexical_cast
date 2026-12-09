@@ -26,6 +26,7 @@
 #include <boost/lexical_cast/detail/type_traits.hpp>
 
 #include <boost/type_traits/integral_promotion.hpp>
+#include <climits> // for CHAR_BIT
 #include <string>
 #include <sstream>
 #include <vector>
